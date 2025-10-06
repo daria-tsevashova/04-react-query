@@ -16,10 +16,18 @@ const apiClient = axios.create({
   },
 });
 
-export async function fetchMovies(query: string): Promise<FetchMoviesResponse> {
+export async function fetchMovies(
+  query: string,
+  page: number
+): Promise<FetchMoviesResponse> {
   const response: AxiosResponse<FetchMoviesResponse> = await apiClient.get(
     "/search/movie",
-    { params: { query } }
+    {
+      params: {
+        query,
+        page,
+      },
+    }
   );
   return response.data;
 }
